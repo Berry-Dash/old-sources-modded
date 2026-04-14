@@ -12,6 +12,6 @@ public class UpdateRequired : MonoBehaviour
 
     private void TaskOnClick()
     {
-        Application.OpenURL("https://berrydash.lncvrt.xyz/download");
+        Application.OpenURL("https://games.lncvrt.xyz/game/berry-dash");
     }
 }
