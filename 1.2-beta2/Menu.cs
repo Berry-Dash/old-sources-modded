@@ -5,13 +5,6 @@ using UnityEngine.UI;
 
 public class Menu : MonoBehaviour
 {
-	public RuntimePlatform[] desktopPlatforms =
-	[
-		RuntimePlatform.WindowsPlayer,
-		RuntimePlatform.LinuxPlayer,
-		RuntimePlatform.OSXPlayer
-	];
-
 	public GameObject exitObj;
 
 	public Button playBtn;
@@ -25,7 +18,7 @@ public class Menu : MonoBehaviour
 	private void Awake()
 	{
 		Button component = exitObj.GetComponent<Button>();
-		if (Enumerable.Contains(desktopPlatforms, Application.platform))
+		if (!Application.isMobilePlatform)
 		{
 			component.onClick.AddListener(ExitClick);
 		}
