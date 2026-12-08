@@ -5,13 +5,6 @@ using UnityEngine.UI;
 
 public class Menu : MonoBehaviour
 {
-	public RuntimePlatform[] desktopPlatforms = new RuntimePlatform[3]
-	{
-		RuntimePlatform.WindowsPlayer,
-		RuntimePlatform.LinuxPlayer,
-		RuntimePlatform.OSXPlayer
-	};
-
 	public GameObject exitObj;
 
 	public Button playBtn;
@@ -24,8 +17,8 @@ public class Menu : MonoBehaviour
 
 	private void Awake()
 	{
-		Button component = exitObj.GetComponent<Button>();
-		if (Enumerable.Contains(desktopPlatforms, Application.platform))
+		Button component = GameObject.Find("Canvas/ExitButton").GetComponent<Button>();
+		if (!Application.isMobilePlatform)
 		{
 			component.onClick.AddListener(ExitClick);
 		}
@@ -33,10 +26,10 @@ public class Menu : MonoBehaviour
 		{
 			Object.Destroy(exitObj);
 		}
-		playBtn.onClick.AddListener(PlayClick);
-		settingsBtn.onClick.AddListener(SettingsClick);
-		accountBtn.onClick.AddListener(AccountClick);
-		leaderboardBtn.onClick.AddListener(LeaderboardClick);
+		GameObject.Find("Canvas/PlayButton").GetComponent<Button>().onClick.AddListener(PlayClick);
+		GameObject.Find("Canvas/SettingsButton").GetComponent<Button>().onClick.AddListener(SettingsClick);
+		GameObject.Find("Canvas/AccountButton").GetComponent<Button>().onClick.AddListener(AccountClick);
+		GameObject.Find("Canvas/LeaderboardButton").GetComponent<Button>().onClick.AddListener(LeaderboardClick);
 	}
 
 	private void PlayClick()
