@@ -7,7 +7,7 @@ public class SkewTextExample : MonoBehaviour
 {
 	private TMP_Text m_TextComponent;
 
-	public AnimationCurve VertexCurve = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(0.25f, 2f), new Keyframe(0.5f, 0f), new Keyframe(0.75f, 2f), new Keyframe(1f, 0f));
+	public AnimationCurve VertexCurve = new(new Keyframe(0f, 0f), new Keyframe(0.25f, 2f), new Keyframe(0.5f, 0f), new Keyframe(0.75f, 2f), new Keyframe(1f, 0f));
 
 	public float CurveScale = 1f;
 
@@ -72,8 +72,8 @@ public class SkewTextExample : MonoBehaviour
 					vertices[vertexIndex + 2] += -vector;
 					vertices[vertexIndex + 3] += -vector;
 					float num = ShearAmount * 0.01f;
-					Vector3 vector2 = new Vector3(num * (textInfo.characterInfo[i].topRight.y - textInfo.characterInfo[i].baseLine), 0f, 0f);
-					Vector3 vector3 = new Vector3(num * (textInfo.characterInfo[i].baseLine - textInfo.characterInfo[i].bottomRight.y), 0f, 0f);
+					Vector3 vector2 = new(num * (textInfo.characterInfo[i].topRight.y - textInfo.characterInfo[i].baseLine), 0f, 0f);
+					Vector3 vector3 = new(num * (textInfo.characterInfo[i].baseLine - textInfo.characterInfo[i].bottomRight.y), 0f, 0f);
 					vertices[vertexIndex] += -vector3;
 					vertices[vertexIndex + 1] += vector2;
 					vertices[vertexIndex + 2] += vector2;
@@ -82,7 +82,7 @@ public class SkewTextExample : MonoBehaviour
 					float num3 = num2 + 0.0001f;
 					float y = VertexCurve.Evaluate(num2) * CurveScale;
 					float y2 = VertexCurve.Evaluate(num3) * CurveScale;
-					Vector3 lhs = new Vector3(1f, 0f, 0f);
+					Vector3 lhs = new(1f, 0f, 0f);
 					Vector3 rhs = new Vector3(num3 * (x2 - x) + x, y2) - new Vector3(vector.x, y);
 					float num4 = Mathf.Acos(Vector3.Dot(lhs, rhs.normalized)) * 57.29578f;
 					float z = ((Vector3.Cross(lhs, rhs).z > 0f) ? num4 : (360f - num4));

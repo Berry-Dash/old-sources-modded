@@ -51,11 +51,22 @@ public class Account : MonoBehaviour
 
 	public TMP_Text accountPanelStatusText;
 
-	private static readonly HttpClient client = new HttpClient();
+	private static readonly HttpClient client = new();
 
 	private void Awake()
 	{
-		client.DefaultRequestHeaders.Add("User-Agent", "BerryDashClient");
+		if (!client.DefaultRequestHeaders.Contains("Requester"))
+		{
+			client.DefaultRequestHeaders.Add("Requester", "BerryDashClientLegacy");
+		}
+		if (!client.DefaultRequestHeaders.Contains("ClientVersion"))
+		{
+			client.DefaultRequestHeaders.Add("ClientVersion", "1.21");
+		}
+		if (!client.DefaultRequestHeaders.Contains("ClientPlatform"))
+		{
+			client.DefaultRequestHeaders.Add("ClientPlatform", Application.platform.ToString());
+		}
 		if (PlayerPrefs.HasKey("gameSession") && PlayerPrefs.HasKey("userID"))
 		{
 			SwitchScene(0);
@@ -92,21 +103,21 @@ public class Account : MonoBehaviour
 		accountPanelStatusText.text = "";
 		switch (scene)
 		{
-		case 0:
-			accountPanel.SetActive(value: true);
-			registerPanel.SetActive(value: false);
-			loginPanel.SetActive(value: false);
-			break;
-		case 1:
-			accountPanel.SetActive(value: false);
-			registerPanel.SetActive(value: true);
-			loginPanel.SetActive(value: false);
-			break;
-		case 2:
-			accountPanel.SetActive(value: false);
-			registerPanel.SetActive(value: false);
-			loginPanel.SetActive(value: true);
-			break;
+			case 0:
+				accountPanel.SetActive(value: true);
+				registerPanel.SetActive(value: false);
+				loginPanel.SetActive(value: false);
+				break;
+			case 1:
+				accountPanel.SetActive(value: false);
+				registerPanel.SetActive(value: true);
+				loginPanel.SetActive(value: false);
+				break;
+			case 2:
+				accountPanel.SetActive(value: false);
+				registerPanel.SetActive(value: false);
+				loginPanel.SetActive(value: true);
+				break;
 		}
 	}
 
@@ -129,47 +140,47 @@ public class Account : MonoBehaviour
 		}
 		try
 		{
-			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://berrydash.xytriza.com/api/registerAccount.php", new FormUrlEncodedContent(new KeyValuePair<string, string>[3]
-			{
-				new KeyValuePair<string, string>("username", registerPanelUsernameForm.text),
-				new KeyValuePair<string, string>("email", registerPanelEmailForm.text),
-				new KeyValuePair<string, string>("password", registerPanelPasswordForm.text)
-			}));
+			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://berrydash.lncvrt.xyz/database/registerAccount.php", new FormUrlEncodedContent(
+			[
+				new("username", registerPanelUsernameForm.text),
+				new("email", registerPanelEmailForm.text),
+				new("password", registerPanelPasswordForm.text)
+			]));
 			httpResponseMessage.EnsureSuccessStatusCode();
 			string text = await httpResponseMessage.Content.ReadAsStringAsync();
 			Debug.Log(text);
 			switch (text)
 			{
-			case "1":
-				SwitchScene(2);
-				break;
-			case "-1":
-				UpdateStatusText(registerPanelStatusText, "Internal login server error", Color.red);
-				break;
-			case "-2":
-				UpdateStatusText(registerPanelStatusText, "Incomplete form data", Color.red);
-				break;
-			case "-3":
-				UpdateStatusText(registerPanelStatusText, "Username not valid", Color.red);
-				break;
-			case "-4":
-				UpdateStatusText(registerPanelStatusText, "Email not valid", Color.red);
-				break;
-			case "-5":
-				UpdateStatusText(registerPanelStatusText, "Password must have 8 characters, one number and one letter", Color.red);
-				break;
-			case "-6":
-				UpdateStatusText(registerPanelStatusText, "Username too long or short", Color.red);
-				break;
-			case "-7":
-				UpdateStatusText(registerPanelStatusText, "Username must be 3-16 characters, letters and numbers only", Color.red);
-				break;
-			case "-8":
-				UpdateStatusText(registerPanelStatusText, "Username or email already exists", Color.red);
-				break;
-			default:
-				UpdateStatusText(registerPanelStatusText, "Unknown server response \"" + text + "\"", Color.red);
-				break;
+				case "1":
+					SwitchScene(2);
+					break;
+				case "-1":
+					UpdateStatusText(registerPanelStatusText, "Internal login server error", Color.red);
+					break;
+				case "-2":
+					UpdateStatusText(registerPanelStatusText, "Incomplete form data", Color.red);
+					break;
+				case "-3":
+					UpdateStatusText(registerPanelStatusText, "Username not valid", Color.red);
+					break;
+				case "-4":
+					UpdateStatusText(registerPanelStatusText, "Email not valid", Color.red);
+					break;
+				case "-5":
+					UpdateStatusText(registerPanelStatusText, "Password must have 8 characters, one number and one letter", Color.red);
+					break;
+				case "-6":
+					UpdateStatusText(registerPanelStatusText, "Username too long or short", Color.red);
+					break;
+				case "-7":
+					UpdateStatusText(registerPanelStatusText, "Username must be 3-16 characters, letters and numbers only", Color.red);
+					break;
+				case "-8":
+					UpdateStatusText(registerPanelStatusText, "Username or email already exists", Color.red);
+					break;
+				default:
+					UpdateStatusText(registerPanelStatusText, "Unknown server response \"" + text + "\"", Color.red);
+					break;
 			}
 		}
 		catch (HttpRequestException arg)
@@ -184,11 +195,11 @@ public class Account : MonoBehaviour
 		_ = 1;
 		try
 		{
-			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://berrydash.xytriza.com/api/loginAccount.php", new FormUrlEncodedContent(new KeyValuePair<string, string>[2]
-			{
-				new KeyValuePair<string, string>("username", loginPanelUsernameForm.text),
-				new KeyValuePair<string, string>("password", loginPanelPasswordForm.text)
-			}));
+			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://berrydash.lncvrt.xyz/database/loginAccount.php", new FormUrlEncodedContent(
+			[
+				new("username", loginPanelUsernameForm.text),
+				new("password", loginPanelPasswordForm.text)
+			]));
 			httpResponseMessage.EnsureSuccessStatusCode();
 			string text = await httpResponseMessage.Content.ReadAsStringAsync();
 			if (!(text == "-1"))
@@ -241,32 +252,32 @@ public class Account : MonoBehaviour
 		_ = 1;
 		try
 		{
-			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://berrydash.xytriza.com/api/syncAccount.php", new FormUrlEncodedContent(new KeyValuePair<string, string>[3]
-			{
-				new KeyValuePair<string, string>("userID", PlayerPrefs.GetInt("userID", 0).ToString()),
-				new KeyValuePair<string, string>("gameSession", PlayerPrefs.GetString("gameSession", "")),
-				new KeyValuePair<string, string>("highScore", PlayerPrefs.GetInt("HighScore", 0).ToString())
-			}));
+			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://berrydash.lncvrt.xyz/database/syncAccount.php", new FormUrlEncodedContent(
+			[
+				new("userID", PlayerPrefs.GetInt("userID", 0).ToString()),
+				new("gameSession", PlayerPrefs.GetString("gameSession", "")),
+				new("highScore", PlayerPrefs.GetInt("HighScore", 0).ToString())
+			]));
 			httpResponseMessage.EnsureSuccessStatusCode();
 			string text = await httpResponseMessage.Content.ReadAsStringAsync();
 			Debug.Log(text);
 			switch (text)
 			{
-			case "1":
-				UpdateStatusText(accountPanelStatusText, "Updated leaderboard stats", Color.green);
-				break;
-			case "-1":
-				UpdateStatusText(accountPanelStatusText, "Internal login server error", Color.red);
-				break;
-			case "-2":
-				UpdateStatusText(accountPanelStatusText, "Stats already synced", Color.red);
-				break;
-			case "-3":
-				UpdateStatusText(accountPanelStatusText, "Invalid game session (re-login)", Color.red);
-				break;
-			default:
-				UpdateStatusText(accountPanelStatusText, "Unknown server response \"" + text + "\"", Color.red);
-				break;
+				case "1":
+					UpdateStatusText(accountPanelStatusText, "Updated leaderboard stats", Color.green);
+					break;
+				case "-1":
+					UpdateStatusText(accountPanelStatusText, "Internal login server error", Color.red);
+					break;
+				case "-2":
+					UpdateStatusText(accountPanelStatusText, "Stats already synced", Color.red);
+					break;
+				case "-3":
+					UpdateStatusText(accountPanelStatusText, "Invalid game session (re-login)", Color.red);
+					break;
+				default:
+					UpdateStatusText(accountPanelStatusText, "Unknown server response \"" + text + "\"", Color.red);
+					break;
 			}
 		}
 		catch (HttpRequestException arg)

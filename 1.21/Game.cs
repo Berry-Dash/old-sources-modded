@@ -39,7 +39,9 @@ public class Game : MonoBehaviour
 
 	private float nextUpdate;
 
-	private float fps;
+	private float updateInterval = 0.25f;
+	private int frameCount;
+	private float elapsedTime;
 
 	private void Awake()
 	{
@@ -53,11 +55,11 @@ public class Game : MonoBehaviour
 		GameObject.Find("HighScoreText").GetComponent<TMP_Text>().text = $"High Score: {highscore}";
 		if (PlayerPrefs.GetInt("Setting2", 0) == 1)
 		{
-			GameObject gameObject = new GameObject("LeftArrow");
-			GameObject gameObject2 = new GameObject("RightArrow");
-			GameObject gameObject3 = new GameObject("JumpArrow");
-			GameObject gameObject4 = new GameObject("RestartButton");
-			GameObject gameObject5 = new GameObject("BackButton");
+			GameObject gameObject = new("LeftArrow");
+			GameObject gameObject2 = new("RightArrow");
+			GameObject gameObject3 = new("JumpArrow");
+			GameObject gameObject4 = new("RestartButton");
+			GameObject gameObject5 = new("BackButton");
 			gameObject.AddComponent<SpriteRenderer>();
 			gameObject2.AddComponent<SpriteRenderer>();
 			gameObject3.AddComponent<SpriteRenderer>();
@@ -292,9 +294,17 @@ public class Game : MonoBehaviour
 	{
 		if (PlayerPrefs.GetInt("Setting4", 0) == 1 && Time.time > nextUpdate)
 		{
-			fps = 1f / Time.deltaTime;
-			fpsCounter.text = "FPS: " + Mathf.Round(fps);
-			nextUpdate = Time.time + 0.25f;
+			frameCount++;
+			elapsedTime += Time.unscaledDeltaTime;
+
+			if (elapsedTime >= updateInterval)
+			{
+				float fps = frameCount / elapsedTime;
+				fpsCounter.text = "FPS: " + Mathf.RoundToInt(fps);
+
+				frameCount = 0;
+				elapsedTime = 0f;
+			}
 		}
 		if (screenWidth != Camera.main.orthographicSize * 2f * Camera.main.aspect)
 		{

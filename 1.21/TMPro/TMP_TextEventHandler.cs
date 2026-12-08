@@ -33,19 +33,19 @@ public class TMP_TextEventHandler : MonoBehaviour, IPointerEnterHandler, IEventS
 	}
 
 	[SerializeField]
-	private CharacterSelectionEvent m_OnCharacterSelection = new CharacterSelectionEvent();
+	private CharacterSelectionEvent m_OnCharacterSelection = new();
 
 	[SerializeField]
-	private SpriteSelectionEvent m_OnSpriteSelection = new SpriteSelectionEvent();
+	private SpriteSelectionEvent m_OnSpriteSelection = new();
 
 	[SerializeField]
-	private WordSelectionEvent m_OnWordSelection = new WordSelectionEvent();
+	private WordSelectionEvent m_OnWordSelection = new();
 
 	[SerializeField]
-	private LineSelectionEvent m_OnLineSelection = new LineSelectionEvent();
+	private LineSelectionEvent m_OnLineSelection = new();
 
 	[SerializeField]
-	private LinkSelectionEvent m_OnLinkSelection = new LinkSelectionEvent();
+	private LinkSelectionEvent m_OnLinkSelection = new();
 
 	private TMP_Text m_TextComponent;
 
@@ -155,12 +155,12 @@ public class TMP_TextEventHandler : MonoBehaviour, IPointerEnterHandler, IEventS
 				m_lastCharIndex = num;
 				switch (m_TextComponent.textInfo.characterInfo[num].elementType)
 				{
-				case TMP_TextElementType.Character:
-					SendOnCharacterSelection(m_TextComponent.textInfo.characterInfo[num].character, num);
-					break;
-				case TMP_TextElementType.Sprite:
-					SendOnSpriteSelection(m_TextComponent.textInfo.characterInfo[num].character, num);
-					break;
+					case TMP_TextElementType.Character:
+						SendOnCharacterSelection(m_TextComponent.textInfo.characterInfo[num].character, num);
+						break;
+					case TMP_TextElementType.Sprite:
+						SendOnSpriteSelection(m_TextComponent.textInfo.characterInfo[num].character, num);
+						break;
 				}
 			}
 			int num2 = TMP_TextUtilities.FindIntersectingWord(m_TextComponent, Input.mousePosition, m_Camera);
@@ -180,7 +180,7 @@ public class TMP_TextEventHandler : MonoBehaviour, IPointerEnterHandler, IEventS
 				{
 					array[i] = m_TextComponent.textInfo.characterInfo[i + tMP_LineInfo.firstCharacterIndex].character;
 				}
-				string line = new string(array);
+				string line = new(array);
 				SendOnLineSelection(line, tMP_LineInfo.firstCharacterIndex, tMP_LineInfo.characterCount);
 			}
 			int num4 = TMP_TextUtilities.FindIntersectingLink(m_TextComponent, Input.mousePosition, m_Camera);

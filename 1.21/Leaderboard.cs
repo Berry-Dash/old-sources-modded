@@ -16,7 +16,7 @@ public class Leaderboard : MonoBehaviour
 
 	private void LeaderboardsButton()
 	{
-		Application.OpenURL("https://berrydash.xytriza.com/leaderboard.php");
+		Application.OpenURL("https://games.lncvrt.xyz/game/berry-dash/leaderboards");
 	}
 
 	private void BackButton()

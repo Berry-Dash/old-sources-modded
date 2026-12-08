@@ -49,8 +49,8 @@ public class VertexZoom : MonoBehaviour
 		m_TextComponent.ForceMeshUpdate();
 		TMP_TextInfo textInfo = m_TextComponent.textInfo;
 		TMP_MeshInfo[] cachedMeshInfoVertexData = textInfo.CopyMeshInfoVertexData();
-		List<float> modifiedCharScale = new List<float>();
-		List<int> scaleSortingOrder = new List<int>();
+		List<float> modifiedCharScale = new();
+		List<int> scaleSortingOrder = new();
 		hasTextChanged = true;
 		while (true)
 		{
