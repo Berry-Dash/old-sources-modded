@@ -7,6 +7,6 @@ public class MenuSocials : MonoBehaviour, IPointerClickHandler, IEventSystemHand
 
 	public void OnPointerClick(PointerEventData eventData)
 	{
-		Application.OpenURL(URL);
+		Application.OpenURL(URL.Replace("https://foodiedash.xytriza.com/", "https://games.lncvrt.xyz/"));
 	}
 }
