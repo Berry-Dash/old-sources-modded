@@ -39,7 +39,9 @@ public class Game : MonoBehaviour
 
 	private float nextUpdate;
 
-	private float fps;
+	private float updateInterval = 0.25f;
+	private int frameCount;
+	private float elapsedTime;
 
 	private void Awake()
 	{
@@ -334,9 +336,17 @@ public class Game : MonoBehaviour
 	{
 		if (PlayerPrefs.GetInt("Setting4", 0) == 1 && Time.time > nextUpdate)
 		{
-			fps = 1f / Time.deltaTime;
-			fpsCounter.text = "FPS: " + Mathf.Round(fps);
-			nextUpdate = Time.time + 0.25f;
+			frameCount++;
+			elapsedTime += Time.unscaledDeltaTime;
+
+			if (elapsedTime >= updateInterval)
+			{
+				float fps = frameCount / elapsedTime;
+				fpsCounter.text = "FPS: " + Mathf.RoundToInt(fps);
+
+				frameCount = 0;
+				elapsedTime = 0f;
+			}
 		}
 		if (screenWidth != Camera.main.orthographicSize * 2f * Camera.main.aspect)
 		{
