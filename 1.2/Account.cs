@@ -61,7 +61,7 @@ public class Account : MonoBehaviour
 		}
 		if (!client.DefaultRequestHeaders.Contains("ClientVersion"))
 		{
-			client.DefaultRequestHeaders.Add("ClientVersion", "1.2-beta2");
+			client.DefaultRequestHeaders.Add("ClientVersion", "1.2");
 		}
 		if (!client.DefaultRequestHeaders.Contains("ClientPlatform"))
 		{
