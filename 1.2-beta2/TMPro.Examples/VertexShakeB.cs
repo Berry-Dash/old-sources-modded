@@ -47,7 +47,7 @@ public class VertexShakeB : MonoBehaviour
 	{
 		m_TextComponent.ForceMeshUpdate();
 		TMP_TextInfo textInfo = m_TextComponent.textInfo;
-		Vector3[][] copyOfVertices = new Vector3[0][];
+		Vector3[][] copyOfVertices = [];
 		hasTextChanged = true;
 		while (true)
 		{

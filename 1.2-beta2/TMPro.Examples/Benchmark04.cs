@@ -25,7 +25,7 @@ public class Benchmark04 : MonoBehaviour
 		{
 			if (SpawnType == 0)
 			{
-				GameObject gameObject = new GameObject("Text - " + i + " Pts");
+				GameObject gameObject = new("Text - " + i + " Pts");
 				if (num > num4 * 2f)
 				{
 					break;

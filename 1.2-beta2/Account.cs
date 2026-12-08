@@ -51,11 +51,22 @@ public class Account : MonoBehaviour
 
 	public TMP_Text accountPanelStatusText;
 
-	private static readonly HttpClient client = new HttpClient();
+	private static readonly HttpClient client = new();
 
 	private void Awake()
 	{
-		client.DefaultRequestHeaders.Add("User-Agent", "FoodieDashClient");
+		if (!client.DefaultRequestHeaders.Contains("Requester"))
+		{
+			client.DefaultRequestHeaders.Add("Requester", "BerryDashClientLegacy");
+		}
+		if (!client.DefaultRequestHeaders.Contains("ClientVersion"))
+		{
+			client.DefaultRequestHeaders.Add("ClientVersion", "1.2-beta2");
+		}
+		if (!client.DefaultRequestHeaders.Contains("ClientPlatform"))
+		{
+			client.DefaultRequestHeaders.Add("ClientPlatform", Application.platform.ToString());
+		}
 		if (PlayerPrefs.HasKey("gameSession") && PlayerPrefs.HasKey("userID"))
 		{
 			SwitchScene(0);
@@ -92,21 +103,21 @@ public class Account : MonoBehaviour
 		accountPanelStatusText.text = "";
 		switch (scene)
 		{
-		case 0:
-			accountPanel.SetActive(value: true);
-			registerPanel.SetActive(value: false);
-			loginPanel.SetActive(value: false);
-			break;
-		case 1:
-			accountPanel.SetActive(value: false);
-			registerPanel.SetActive(value: true);
-			loginPanel.SetActive(value: false);
-			break;
-		case 2:
-			accountPanel.SetActive(value: false);
-			registerPanel.SetActive(value: false);
-			loginPanel.SetActive(value: true);
-			break;
+			case 0:
+				accountPanel.SetActive(value: true);
+				registerPanel.SetActive(value: false);
+				loginPanel.SetActive(value: false);
+				break;
+			case 1:
+				accountPanel.SetActive(value: false);
+				registerPanel.SetActive(value: true);
+				loginPanel.SetActive(value: false);
+				break;
+			case 2:
+				accountPanel.SetActive(value: false);
+				registerPanel.SetActive(value: false);
+				loginPanel.SetActive(value: true);
+				break;
 		}
 	}
 
@@ -124,44 +135,44 @@ public class Account : MonoBehaviour
 		}
 		try
 		{
-			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://foodiedash.xytriza.com/api/registerAccount.php", new FormUrlEncodedContent(new KeyValuePair<string, string>[3]
-			{
+			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://berrydash.lncvrt.xyz/database/registerAccount.php", new FormUrlEncodedContent(
+			[
 				new KeyValuePair<string, string>("username", registerPanelUsernameForm.text),
 				new KeyValuePair<string, string>("email", registerPanelEmailForm.text),
 				new KeyValuePair<string, string>("password", registerPanelPasswordForm.text)
-			}));
+			]));
 			httpResponseMessage.EnsureSuccessStatusCode();
 			string text = await httpResponseMessage.Content.ReadAsStringAsync();
 			Debug.Log(text);
 			switch (text)
 			{
-			case "1":
-				SwitchScene(2);
-				break;
-			case "-1":
-				registerPanelStatusText.text = "Internal login server error";
-				break;
-			case "-2":
-				registerPanelStatusText.text = "Incomplete form data";
-				break;
-			case "-3":
-				registerPanelStatusText.text = "Username not valid";
-				break;
-			case "-4":
-				registerPanelStatusText.text = "Email not valid";
-				break;
-			case "-5":
-				registerPanelStatusText.text = "Password must have 8 characters, one number and one letter";
-				break;
-			case "-6":
-				registerPanelStatusText.text = "Username too long or short";
-				break;
-			case "-7":
-				registerPanelStatusText.text = "Username or email already exists";
-				break;
-			default:
-				registerPanelStatusText.text = "Unknown server response \"" + text + "\"";
-				break;
+				case "1":
+					SwitchScene(2);
+					break;
+				case "-1":
+					registerPanelStatusText.text = "Internal login server error";
+					break;
+				case "-2":
+					registerPanelStatusText.text = "Incomplete form data";
+					break;
+				case "-3":
+					registerPanelStatusText.text = "Username not valid";
+					break;
+				case "-4":
+					registerPanelStatusText.text = "Email not valid";
+					break;
+				case "-5":
+					registerPanelStatusText.text = "Password must have 8 characters, one number and one letter";
+					break;
+				case "-6":
+					registerPanelStatusText.text = "Username too long or short";
+					break;
+				case "-7":
+					registerPanelStatusText.text = "Username or email already exists";
+					break;
+				default:
+					registerPanelStatusText.text = "Unknown server response \"" + text + "\"";
+					break;
 			}
 		}
 		catch (HttpRequestException arg)
@@ -176,11 +187,11 @@ public class Account : MonoBehaviour
 		_ = 1;
 		try
 		{
-			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://foodiedash.xytriza.com/api/loginAccount.php", new FormUrlEncodedContent(new KeyValuePair<string, string>[2]
-			{
+			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://berrydash.lncvrt.xyz/database/loginAccount.php", new FormUrlEncodedContent(
+			[
 				new KeyValuePair<string, string>("username", loginPanelUsernameForm.text),
 				new KeyValuePair<string, string>("password", loginPanelPasswordForm.text)
-			}));
+			]));
 			httpResponseMessage.EnsureSuccessStatusCode();
 			string text = await httpResponseMessage.Content.ReadAsStringAsync();
 			Debug.Log(loginPanelUsernameForm.text);
@@ -236,32 +247,32 @@ public class Account : MonoBehaviour
 		_ = 1;
 		try
 		{
-			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://foodiedash.xytriza.com/api/syncAccount.php", new FormUrlEncodedContent(new KeyValuePair<string, string>[3]
-			{
+			HttpResponseMessage httpResponseMessage = await client.PostAsync("https://berrydash.lncvrt.xyz/database/syncAccount.php", new FormUrlEncodedContent(
+			[
 				new KeyValuePair<string, string>("userID", PlayerPrefs.GetInt("userID", 0).ToString()),
 				new KeyValuePair<string, string>("gameSession", PlayerPrefs.GetString("gameSession", "")),
 				new KeyValuePair<string, string>("highScore", PlayerPrefs.GetInt("HighScore", 0).ToString())
-			}));
+			]));
 			httpResponseMessage.EnsureSuccessStatusCode();
 			string text = await httpResponseMessage.Content.ReadAsStringAsync();
 			Debug.Log(text);
 			switch (text)
 			{
-			case "1":
-				accountPanelStatusText.text = "Updated leaderboard stats";
-				break;
-			case "-1":
-				accountPanelStatusText.text = "Internal login server error";
-				break;
-			case "-2":
-				accountPanelStatusText.text = "Stats already synced";
-				break;
-			case "-3":
-				accountPanelStatusText.text = "Invalid game session (re-login)";
-				break;
-			default:
-				accountPanelStatusText.text = "Unknown server response \"" + text + "\"";
-				break;
+				case "1":
+					accountPanelStatusText.text = "Updated leaderboard stats";
+					break;
+				case "-1":
+					accountPanelStatusText.text = "Internal login server error";
+					break;
+				case "-2":
+					accountPanelStatusText.text = "Stats already synced";
+					break;
+				case "-3":
+					accountPanelStatusText.text = "Invalid game session (re-login)";
+					break;
+				default:
+					accountPanelStatusText.text = "Unknown server response \"" + text + "\"";
+					break;
 			}
 		}
 		catch (HttpRequestException arg)

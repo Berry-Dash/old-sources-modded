@@ -27,10 +27,10 @@ public class TextMeshProFloatingText : MonoBehaviour
 
 	public bool IsTextObjectScaleStatic;
 
-	private static WaitForEndOfFrame k_WaitForEndOfFrame = new WaitForEndOfFrame();
+	private static WaitForEndOfFrame k_WaitForEndOfFrame = new();
 
-	private static WaitForSeconds[] k_WaitForSecondsRandom = new WaitForSeconds[20]
-	{
+	private static WaitForSeconds[] k_WaitForSecondsRandom =
+	[
 		new WaitForSeconds(0.05f),
 		new WaitForSeconds(0.1f),
 		new WaitForSeconds(0.15f),
@@ -51,7 +51,7 @@ public class TextMeshProFloatingText : MonoBehaviour
 		new WaitForSeconds(0.9f),
 		new WaitForSeconds(0.95f),
 		new WaitForSeconds(1f)
-	};
+	];
 
 	private void Awake()
 	{

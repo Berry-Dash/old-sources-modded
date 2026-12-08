@@ -41,7 +41,7 @@ public class TMP_TextSelector_A : MonoBehaviour, IPointerEnterHandler, IEventSys
 			m_lastCharIndex = num;
 			int materialReferenceIndex = m_TextMeshPro.textInfo.characterInfo[num].materialReferenceIndex;
 			int vertexIndex = m_TextMeshPro.textInfo.characterInfo[num].vertexIndex;
-			Color32 color = new Color32((byte)Random.Range(0, 255), (byte)Random.Range(0, 255), (byte)Random.Range(0, 255), byte.MaxValue);
+			Color32 color = new((byte)Random.Range(0, 255), (byte)Random.Range(0, 255), (byte)Random.Range(0, 255), byte.MaxValue);
 			Color32[] colors = m_TextMeshPro.textInfo.meshInfo[materialReferenceIndex].colors32;
 			colors[vertexIndex] = color;
 			colors[vertexIndex + 1] = color;
@@ -73,7 +73,7 @@ public class TMP_TextSelector_A : MonoBehaviour, IPointerEnterHandler, IEventSys
 			Vector3 position = m_TextMeshPro.transform.TransformPoint(m_TextMeshPro.textInfo.characterInfo[tMP_WordInfo.firstCharacterIndex].bottomLeft);
 			position = Camera.main.WorldToScreenPoint(position);
 			Color32[] colors2 = m_TextMeshPro.textInfo.meshInfo[0].colors32;
-			Color32 color2 = new Color32((byte)Random.Range(0, 255), (byte)Random.Range(0, 255), (byte)Random.Range(0, 255), byte.MaxValue);
+			Color32 color2 = new((byte)Random.Range(0, 255), (byte)Random.Range(0, 255), (byte)Random.Range(0, 255), byte.MaxValue);
 			for (int i = 0; i < tMP_WordInfo.characterCount; i++)
 			{
 				int vertexIndex2 = m_TextMeshPro.textInfo.characterInfo[tMP_WordInfo.firstCharacterIndex + i].vertexIndex;

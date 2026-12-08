@@ -35,7 +35,7 @@ public class TMP_UiFrameRateCounter : MonoBehaviour
 		if (enabled)
 		{
 			Application.targetFrameRate = 1000;
-			GameObject gameObject = new GameObject("Frame Counter");
+			GameObject gameObject = new("Frame Counter");
 			m_frameCounter_transform = gameObject.AddComponent<RectTransform>();
 			m_frameCounter_transform.SetParent(transform, worldPositionStays: false);
 			m_TextMeshPro = gameObject.AddComponent<TextMeshProUGUI>();
@@ -90,34 +90,34 @@ public class TMP_UiFrameRateCounter : MonoBehaviour
 	{
 		switch (anchor_position)
 		{
-		case FpsCounterAnchorPositions.TopLeft:
-			m_TextMeshPro.alignment = TextAlignmentOptions.TopLeft;
-			m_frameCounter_transform.pivot = new Vector2(0f, 1f);
-			m_frameCounter_transform.anchorMin = new Vector2(0.01f, 0.99f);
-			m_frameCounter_transform.anchorMax = new Vector2(0.01f, 0.99f);
-			m_frameCounter_transform.anchoredPosition = new Vector2(0f, 1f);
-			break;
-		case FpsCounterAnchorPositions.BottomLeft:
-			m_TextMeshPro.alignment = TextAlignmentOptions.BottomLeft;
-			m_frameCounter_transform.pivot = new Vector2(0f, 0f);
-			m_frameCounter_transform.anchorMin = new Vector2(0.01f, 0.01f);
-			m_frameCounter_transform.anchorMax = new Vector2(0.01f, 0.01f);
-			m_frameCounter_transform.anchoredPosition = new Vector2(0f, 0f);
-			break;
-		case FpsCounterAnchorPositions.TopRight:
-			m_TextMeshPro.alignment = TextAlignmentOptions.TopRight;
-			m_frameCounter_transform.pivot = new Vector2(1f, 1f);
-			m_frameCounter_transform.anchorMin = new Vector2(0.99f, 0.99f);
-			m_frameCounter_transform.anchorMax = new Vector2(0.99f, 0.99f);
-			m_frameCounter_transform.anchoredPosition = new Vector2(1f, 1f);
-			break;
-		case FpsCounterAnchorPositions.BottomRight:
-			m_TextMeshPro.alignment = TextAlignmentOptions.BottomRight;
-			m_frameCounter_transform.pivot = new Vector2(1f, 0f);
-			m_frameCounter_transform.anchorMin = new Vector2(0.99f, 0.01f);
-			m_frameCounter_transform.anchorMax = new Vector2(0.99f, 0.01f);
-			m_frameCounter_transform.anchoredPosition = new Vector2(1f, 0f);
-			break;
+			case FpsCounterAnchorPositions.TopLeft:
+				m_TextMeshPro.alignment = TextAlignmentOptions.TopLeft;
+				m_frameCounter_transform.pivot = new Vector2(0f, 1f);
+				m_frameCounter_transform.anchorMin = new Vector2(0.01f, 0.99f);
+				m_frameCounter_transform.anchorMax = new Vector2(0.01f, 0.99f);
+				m_frameCounter_transform.anchoredPosition = new Vector2(0f, 1f);
+				break;
+			case FpsCounterAnchorPositions.BottomLeft:
+				m_TextMeshPro.alignment = TextAlignmentOptions.BottomLeft;
+				m_frameCounter_transform.pivot = new Vector2(0f, 0f);
+				m_frameCounter_transform.anchorMin = new Vector2(0.01f, 0.01f);
+				m_frameCounter_transform.anchorMax = new Vector2(0.01f, 0.01f);
+				m_frameCounter_transform.anchoredPosition = new Vector2(0f, 0f);
+				break;
+			case FpsCounterAnchorPositions.TopRight:
+				m_TextMeshPro.alignment = TextAlignmentOptions.TopRight;
+				m_frameCounter_transform.pivot = new Vector2(1f, 1f);
+				m_frameCounter_transform.anchorMin = new Vector2(0.99f, 0.99f);
+				m_frameCounter_transform.anchorMax = new Vector2(0.99f, 0.99f);
+				m_frameCounter_transform.anchoredPosition = new Vector2(1f, 1f);
+				break;
+			case FpsCounterAnchorPositions.BottomRight:
+				m_TextMeshPro.alignment = TextAlignmentOptions.BottomRight;
+				m_frameCounter_transform.pivot = new Vector2(1f, 0f);
+				m_frameCounter_transform.anchorMin = new Vector2(0.99f, 0.01f);
+				m_frameCounter_transform.anchorMax = new Vector2(0.99f, 0.01f);
+				m_frameCounter_transform.anchoredPosition = new Vector2(1f, 0f);
+				break;
 		}
 	}
 }

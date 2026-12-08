@@ -22,7 +22,7 @@ public class TextMeshSpawner : MonoBehaviour
 		{
 			if (SpawnType == 0)
 			{
-				GameObject gameObject = new GameObject();
+				GameObject gameObject = new();
 				gameObject.transform.position = new Vector3(Random.Range(-95f, 95f), 0.5f, Random.Range(-95f, 95f));
 				TextMeshPro textMeshPro = gameObject.AddComponent<TextMeshPro>();
 				textMeshPro.fontSize = 96f;
@@ -33,7 +33,7 @@ public class TextMeshSpawner : MonoBehaviour
 			}
 			else
 			{
-				GameObject gameObject2 = new GameObject();
+				GameObject gameObject2 = new();
 				gameObject2.transform.position = new Vector3(Random.Range(-95f, 95f), 0.5f, Random.Range(-95f, 95f));
 				TextMesh textMesh = gameObject2.AddComponent<TextMesh>();
 				textMesh.GetComponent<Renderer>().sharedMaterial = TheFont.material;

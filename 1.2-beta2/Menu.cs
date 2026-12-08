@@ -5,12 +5,12 @@ using UnityEngine.UI;
 
 public class Menu : MonoBehaviour
 {
-	public RuntimePlatform[] desktopPlatforms = new RuntimePlatform[3]
-	{
+	public RuntimePlatform[] desktopPlatforms =
+	[
 		RuntimePlatform.WindowsPlayer,
 		RuntimePlatform.LinuxPlayer,
 		RuntimePlatform.OSXPlayer
-	};
+	];
 
 	public GameObject exitObj;
 

@@ -29,7 +29,7 @@ public class TMPro_InstructionOverlay : MonoBehaviour
 		if (enabled)
 		{
 			m_camera = Camera.main;
-			GameObject gameObject = new GameObject("Frame Counter");
+			GameObject gameObject = new("Frame Counter");
 			m_frameCounter_transform = gameObject.transform;
 			m_frameCounter_transform.parent = m_camera.transform;
 			m_frameCounter_transform.localRotation = Quaternion.identity;
@@ -48,22 +48,22 @@ public class TMPro_InstructionOverlay : MonoBehaviour
 	{
 		switch (anchor_position)
 		{
-		case FpsCounterAnchorPositions.TopLeft:
-			m_textContainer.anchorPosition = TextContainerAnchors.TopLeft;
-			m_frameCounter_transform.position = m_camera.ViewportToWorldPoint(new Vector3(0f, 1f, 100f));
-			break;
-		case FpsCounterAnchorPositions.BottomLeft:
-			m_textContainer.anchorPosition = TextContainerAnchors.BottomLeft;
-			m_frameCounter_transform.position = m_camera.ViewportToWorldPoint(new Vector3(0f, 0f, 100f));
-			break;
-		case FpsCounterAnchorPositions.TopRight:
-			m_textContainer.anchorPosition = TextContainerAnchors.TopRight;
-			m_frameCounter_transform.position = m_camera.ViewportToWorldPoint(new Vector3(1f, 1f, 100f));
-			break;
-		case FpsCounterAnchorPositions.BottomRight:
-			m_textContainer.anchorPosition = TextContainerAnchors.BottomRight;
-			m_frameCounter_transform.position = m_camera.ViewportToWorldPoint(new Vector3(1f, 0f, 100f));
-			break;
+			case FpsCounterAnchorPositions.TopLeft:
+				m_textContainer.anchorPosition = TextContainerAnchors.TopLeft;
+				m_frameCounter_transform.position = m_camera.ViewportToWorldPoint(new Vector3(0f, 1f, 100f));
+				break;
+			case FpsCounterAnchorPositions.BottomLeft:
+				m_textContainer.anchorPosition = TextContainerAnchors.BottomLeft;
+				m_frameCounter_transform.position = m_camera.ViewportToWorldPoint(new Vector3(0f, 0f, 100f));
+				break;
+			case FpsCounterAnchorPositions.TopRight:
+				m_textContainer.anchorPosition = TextContainerAnchors.TopRight;
+				m_frameCounter_transform.position = m_camera.ViewportToWorldPoint(new Vector3(1f, 1f, 100f));
+				break;
+			case FpsCounterAnchorPositions.BottomRight:
+				m_textContainer.anchorPosition = TextContainerAnchors.BottomRight;
+				m_frameCounter_transform.position = m_camera.ViewportToWorldPoint(new Vector3(1f, 0f, 100f));
+				break;
 		}
 	}
 }

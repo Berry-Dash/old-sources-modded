@@ -100,7 +100,7 @@ public class TMP_TextSelector_B : MonoBehaviour, IPointerEnterHandler, IEventSys
 				vertices[vertexIndex + 1] += vector;
 				vertices[vertexIndex + 2] += vector;
 				vertices[vertexIndex + 3] += vector;
-				Color32 color = new Color32(byte.MaxValue, byte.MaxValue, 192, byte.MaxValue);
+				Color32 color = new(byte.MaxValue, byte.MaxValue, 192, byte.MaxValue);
 				Color32[] colors = m_TextMeshPro.textInfo.meshInfo[materialReferenceIndex].colors32;
 				colors[vertexIndex] = color;
 				colors[vertexIndex + 1] = color;
